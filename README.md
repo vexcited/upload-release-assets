@@ -1,4 +1,4 @@
-A Forgejo action that uploads files to the release of a tag. It creates the release when it does not exist yet, and replaces files that were already attached under the same name, so a rerun of the same job never fails on duplicates.
+An action that uploads files to the release of a tag. It creates the release when it does not exist yet, and replaces files that were already attached under the same name, so a rerun of the same job never fails on duplicates.
 
 ## Usage
 
@@ -22,6 +22,7 @@ jobs:
           echo 'hi, everyone!' > release/hello.world
           sha256sum "release/hello.world.zip" > "release/hello.world.sha256"
 
+            # vexcited/upload-release-assets on GitHub
       - uses: https://code.vexcited.com/forgejo/upload-release-assets@v1
         with:
           files: release/*
@@ -30,6 +31,7 @@ jobs:
 Also, several lines can be given at once.
 
 ```yaml
+            # vexcited/upload-release-assets on GitHub
       - uses: https://code.vexcited.com/forgejo/upload-release-assets@v1
         with:
           files: |
@@ -52,7 +54,7 @@ Also, several lines can be given at once.
 | `overwrite` | `true` | Replace a file already attached to the release under the same name. When `false`, the action fails before uploading anything. |
 | `fail-on-unmatched` | `true` | Fail when a line of `files` matches nothing. When `false`, it only warns. |
 | `token` | the automatic workflow token | Token allowed to write releases of the repository. |
-| `server-url` | the current Forgejo instance | Base url of the Forgejo instance. |
+| `server-url` | the current instance | Base url of the Forgejo instance, or `https://github.com` for GitHub. |
 | `repository` | the current repository | Repository owning the release, as `owner/name`. |
 
 `title`, `body`, `draft` and `prerelease` only apply when the action creates the release. An existing release is left as it is.
@@ -66,6 +68,7 @@ Also, several lines can be given at once.
 | `assets` | JSON array of the uploaded files, each with its `name` and download `url`. |
 
 ```yaml
+          # vexcited/upload-release-assets on GitHub
     - uses: https://code.vexcited.com/forgejo/upload-release-assets@v1
       id: upload
       with:
