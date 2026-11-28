@@ -1,12 +1,15 @@
 import { NodeRuntime, NodePath, NodeFileSystem } from "@effect/platform-node";
 import { Cause, Effect, Layer, Logger } from "effect";
+import { FetchHttpClient } from "effect/unstable/http";
 
 import { run } from "./Action.ts";
-import { Forgejo } from "./Forgejo.ts";
+import { ForgejoLayer } from "./Forgejo.ts";
 import { Inputs } from "./Inputs.ts";
 import { logger, Outputs } from "./Runner.ts";
 
-const MainLayer = Layer.mergeAll(Forgejo.layer, Outputs.layer).pipe(
+const ForgeLayer = ForgejoLayer.pipe(Layer.provide(FetchHttpClient.layer));
+
+const MainLayer = Layer.mergeAll(ForgeLayer, Outputs.layer).pipe(
   Layer.provideMerge(Inputs.layer),
   Layer.provideMerge(Layer.mergeAll(NodeFileSystem.layer, NodePath.layer)),
 );

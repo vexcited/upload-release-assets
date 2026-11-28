@@ -3,7 +3,7 @@ import { openAsBlob } from "node:fs";
 import { Effect, Path, Schema } from "effect";
 
 import { duplicateNames, resolveFiles } from "./Files.ts";
-import { ensureRelease, Forgejo } from "./Forgejo.ts";
+import { ensureRelease, Forge } from "./Forge.ts";
 import { Inputs } from "./Inputs.ts";
 import { Outputs } from "./Runner.ts";
 
@@ -20,7 +20,7 @@ const openFile = (path: string) =>
 
 export const run = Effect.gen(function* () {
   const inputs = yield* Inputs;
-  const forgejo = yield* Forgejo;
+  const forge = yield* Forge;
   const outputs = yield* Outputs;
   const path = yield* Path.Path;
 
@@ -55,10 +55,10 @@ export const run = Effect.gen(function* () {
   for (const file of files) {
     const current = existing.get(file.name);
     if (current) {
-      yield* forgejo.deleteAsset(release.id, current.id);
+      yield* forge.deleteAsset(release.id, current.id);
       yield* Effect.log(`removed the previous ${file.name}.`);
     }
-    const asset = yield* forgejo.uploadAsset(release.id, file.name, yield* openFile(file.path));
+    const asset = yield* forge.uploadAsset(release.id, file.name, yield* openFile(file.path));
     uploaded.push({ name: asset.name, url: asset.browser_download_url });
     yield* Effect.log(`uploaded ${path.relative(inputs.workspace, file.path)} as ${asset.name}.`);
   }
