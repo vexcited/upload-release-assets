@@ -1,5 +1,5 @@
 name: Upload Release Assets
-description: Uploads files to the Forgejo release of a tag, creating the release when it does not exist yet.
+description: Uploads files to the Forgejo or GitHub release of a tag, creating the release when it does not exist yet.
 author: Mikkel ALMONTE--RINGAUD
 
 inputs:
@@ -10,7 +10,7 @@ inputs:
     required: true
   tag:
     description: Tag of the release. Defaults to the tag that triggered the workflow.
-    default: ${{ forgejo.ref_name }}
+    default: ${{ github.ref_name }}
   title:
     description: Title given to the release when it has to be created. Defaults to the tag.
     default: ""
@@ -31,13 +31,13 @@ inputs:
     default: "true"
   token:
     description: Token allowed to write releases of the repository.
-    default: ${{ forgejo.token }}
+    default: ${{ github.token }}
   server-url:
-    description: Base url of the Forgejo instance.
-    default: ${{ forgejo.server_url }}
+    description: Base url of the Forgejo instance, or https://github.com for GitHub.
+    default: ${{ github.server_url }}
   repository:
     description: Repository owning the release, as owner/name.
-    default: ${{ forgejo.repository }}
+    default: ${{ github.repository }}
 
 outputs:
   release-id:

@@ -8,7 +8,7 @@ const formatMessage = (message: unknown) =>
     .map((part) => (Predicate.isString(part) ? part : Inspectable.toStringUnknown(part)))
     .join(" ");
 
-// prints logs as forgejo workflow commands, so warnings and errors stand out in the job log.
+// prints logs as workflow commands, so warnings and errors stand out in the job log.
 export const logger = Logger.make(({ logLevel, message }) => {
   const line = formatMessage(message);
   switch (logLevel) {
@@ -30,7 +30,7 @@ export class Outputs extends Context.Service<Outputs, {
     Outputs,
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const file = yield* Config.option(Config.String("FORGEJO_OUTPUT"));
+      const file = yield* Config.option(Config.String("FORGEJO_OUTPUT").pipe(Config.orElse(() => Config.String("GITHUB_OUTPUT"))));
 
       const set = Effect.fn("Outputs.set")(function* (name: string, value: string) {
         if (Option.isNone(file)) return;

@@ -61,7 +61,10 @@ export class Inputs extends Context.Service<Inputs, {
         token: yield* required("token", Config.Redacted),
         serverUrl: serverUrl.href.replace(/\/+$/, ""),
         repository: yield* required("repository", repository),
-        workspace: yield* Config.String("FORGEJO_WORKSPACE").pipe(Config.withDefault(process.cwd())),
+        workspace: yield* Config.String("FORGEJO_WORKSPACE").pipe(
+          Config.orElse(() => Config.String("GITHUB_WORKSPACE")),
+          Config.withDefault(process.cwd()),
+        ),
       });
     }),
   );
